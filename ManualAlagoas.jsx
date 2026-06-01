@@ -4,8 +4,8 @@ import { useState, useEffect, useRef } from "react";
 //  CONFIGURAÇÃO — altere aqui antes de publicar
 // ═══════════════════════════════════════════════════════════
 const CONFIG = {
-  linkProduto1: "https://pay.hotmart.com/T105966912A",   // URL checkout Hotmart — Roteiro Geral
-  linkProduto2: "https://pay.hotmart.com/T105966912A",   // URL checkout Hotmart — Roteiro Família
+  linkProduto1: "https://pay.hotmart.com/T105966912A?bid=1780351587123",   // URL checkout Hotmart — Roteiro 7 Dias
+  linkProduto2: "https://pay.hotmart.com/C106060694Q?bid=1780351562248",   // URL checkout Hotmart — Roteiro Kids
   whatsapp: "5582991025816",
   email: "contato@oquefazermaceio.com.br",
 };
@@ -34,21 +34,21 @@ const DEPOIMENTOS = [
     texto: "[DEPOIMENTO_TEXTO_1 — cole aqui o depoimento real do comprador. Ideal: 2 a 4 linhas sobre a experiência com o roteiro.]",
     nome: "[Nome do comprador 1]",
     cidade: "[Cidade, UF]",
-    badge: "Roteiro Geral",
+    badge: "Roteiro 7 Dias",
     badgeColor: "teal",
   },
   {
     texto: "[DEPOIMENTO_TEXTO_2 — cole aqui o depoimento. Preferencialmente de quem viajou com família ou crianças.]",
     nome: "[Nome do comprador 2]",
     cidade: "[Cidade, UF]",
-    badge: "Roteiro em Família",
+    badge: "Roteiro Kids",
     badgeColor: "ouro",
   },
   {
     texto: "[DEPOIMENTO_TEXTO_3 — cole aqui o depoimento de um terceiro comprador satisfeito.]",
     nome: "[Nome do comprador 3]",
     cidade: "[Cidade, UF]",
-    badge: "Roteiro Geral",
+    badge: "Roteiro 7 Dias",
     badgeColor: "teal",
   },
 ];
@@ -465,7 +465,7 @@ const Produtos = () => {
         {/* Produto 1 */}
         <ProdutoCard
           num={1}
-          nome="Manual de Alagoas"
+          nome="Roteiro"
           nomeEm="7 Dias"
           corEm="var(--agua)"
           descCurta="Para casais, grupos e qualquer viajante"
@@ -481,7 +481,7 @@ const Produtos = () => {
           ]}
           linkHref={CONFIG.linkProduto1}
           btnVariant="teal"
-          btnLabel="Quero o Roteiro Geral — R$97"
+          btnLabel="Quero o Roteiro 7 Dias — R$97"
           foto={FOTOS.geral}
           fotoLabel="[ SLOT_FOTO_02 — casal ou grupo de amigos curtindo praia em Alagoas — 800×400px ]"
           checkColor="var(--teal)"
@@ -501,8 +501,8 @@ const Produtos = () => {
         {/* Produto 2 */}
         <ProdutoCard
           num={2}
-          nome="Roteiro em"
-          nomeEm="Família"
+          nome="Roteiro"
+          nomeEm="Kids"
           corEm="#f5c07a"
           descCurta="Especialmente pensado para quem viaja com crianças"
           perfis={["👨‍👩‍👧 Famílias", "🧒 Crianças"]}
@@ -517,7 +517,7 @@ const Produtos = () => {
           ]}
           linkHref={CONFIG.linkProduto2}
           btnVariant="ouro"
-          btnLabel="Quero o Roteiro em Família — R$97"
+          btnLabel="Quero o Roteiro Kids — R$97"
           foto={FOTOS.familia}
           fotoLabel="[ SLOT_FOTO_03 — família com crianças em piscina natural ou praia de Alagoas — 800×400px ]"
           checkColor="var(--ouro)"
@@ -766,7 +766,7 @@ const FAQ = () => {
   const items = [
     { p: "Como vou receber o roteiro?", r: "Imediatamente após a confirmação do pagamento você recebe o link de download por e-mail. O roteiro é um PDF que pode ser salvo no celular, tablet ou impresso. Recomendamos salvar offline antes de viajar." },
     { p: "Quando recebo o bônus e o grupo VIP?", r: "O PDF bônus e o link do Grupo VIP no WhatsApp são liberados automaticamente no 8º dia após a compra — quando você já está com o roteiro em mãos e começa a planejar os detalhes." },
-    { p: "O Roteiro em Família serve para qualquer idade de criança?", r: "Sim. O roteiro traz orientações para diferentes faixas etárias — de bebês a adolescentes. Cada destino tem avaliação de segurança, estrutura e o que esperar para cada idade." },
+    { p: "O Roteiro Kids serve para qualquer idade de criança?", r: "Sim. O roteiro traz orientações para diferentes faixas etárias — de bebês a adolescentes. Cada destino tem avaliação de segurança, estrutura e o que esperar para cada idade." },
     { p: "O roteiro funciona para qualquer época do ano?", r: "Sim. O roteiro inclui instruções de como consultar a tábua de marés para o seu período específico. O guia te ensina a usar as condições a seu favor, independentemente da época." },
     { p: "Posso adaptar para menos dias de viagem?", r: "Sim. Cada dia é uma ficha independente. Se você tiver 4 ou 5 dias, priorize os destinos de mais interesse. O guia de transporte e o checklist de maré valem para qualquer duração." },
     { p: "E se eu não gostar?", r: "Você tem 7 dias de garantia incondicional pela Hotmart. Basta solicitar o reembolso dentro do prazo — o valor é devolvido integralmente, sem perguntas e sem burocracia." },
@@ -823,10 +823,10 @@ const CTAFinal = () => (
 
       <div className="reveal-item" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <Btn href={CONFIG.linkProduto1} variant="teal" full size="xl">
-          Roteiro Geral — R$97 <span style={{ fontSize: 12, opacity: .65, marginLeft: 4 }}>(de R$127)</span>
+          Roteiro 7 Dias — R$97 <span style={{ fontSize: 12, opacity: .65, marginLeft: 4 }}>(de R$127)</span>
         </Btn>
         <Btn href={CONFIG.linkProduto2} variant="ouro" full size="xl">
-          Roteiro em Família — R$97 <span style={{ fontSize: 12, opacity: .65, marginLeft: 4 }}>(de R$127)</span>
+          Roteiro Kids — R$97 <span style={{ fontSize: 12, opacity: .65, marginLeft: 4 }}>(de R$127)</span>
         </Btn>
       </div>
 
@@ -887,8 +887,8 @@ const StickyBar = () => {
         <div style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: "var(--agua)", lineHeight: 1 }}>R$97 <span style={{ fontSize: 12, color: "rgba(255,255,255,.3)", textDecoration: "line-through", fontFamily: "'DM Sans', sans-serif", fontWeight: 400 }}>R$127</span></div>
       </div>
       <div style={{ display: "flex", gap: 8 }}>
-        <Btn href={CONFIG.linkProduto1} variant="teal" size="sm">Geral</Btn>
-        <Btn href={CONFIG.linkProduto2} variant="ouro" size="sm">Família</Btn>
+        <Btn href={CONFIG.linkProduto1} variant="teal" size="sm">7 Dias</Btn>
+        <Btn href={CONFIG.linkProduto2} variant="ouro" size="sm">Kids</Btn>
       </div>
     </div>
   );
