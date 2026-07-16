@@ -4,8 +4,8 @@ import { useState, useEffect, useRef } from "react";
 //  CONFIGURAÇÃO — altere aqui antes de publicar
 // ═══════════════════════════════════════════════════════════
 const CONFIG = {
-  linkProduto1: "https://pay.hotmart.com/T105966912A",   // URL checkout Hotmart — Roteiro Geral
-  linkProduto2: "https://pay.hotmart.com/T105966912A",   // URL checkout Hotmart — Roteiro Família
+  linkProduto1: "https://pay.hotmart.com/T105966912A?bid=1780351587123",   // URL checkout Hotmart — Roteiro 7 Dias
+  linkProduto2: "https://pay.hotmart.com/C106060694Q?bid=1780351562248",   // URL checkout Hotmart — Roteiro Kids
   whatsapp: "5582991025816",
   email: "contato@oquefazermaceio.com.br",
 };
@@ -31,25 +31,28 @@ const FOTOS = {
 // ═══════════════════════════════════════════════════════════
 const DEPOIMENTOS = [
   {
-    texto: "[DEPOIMENTO_TEXTO_1 — cole aqui o depoimento real do comprador. Ideal: 2 a 4 linhas sobre a experiência com o roteiro.]",
-    nome: "[Nome do comprador 1]",
-    cidade: "[Cidade, UF]",
-    badge: "Roteiro Geral",
+    texto: "",
+    nome: "Schirley Cruz",
+    cidade: "Ribeirão Preto SP",
+    badge: "Roteiro 7 Dias",
     badgeColor: "teal",
+    imagem: "./imagem-depoimento-1.webp",
   },
   {
-    texto: "[DEPOIMENTO_TEXTO_2 — cole aqui o depoimento. Preferencialmente de quem viajou com família ou crianças.]",
-    nome: "[Nome do comprador 2]",
-    cidade: "[Cidade, UF]",
-    badge: "Roteiro em Família",
+    texto: "",
+    nome: "Gabi M.",
+    cidade: "Minas Gerais",
+    badge: "Roteiro Kids",
     badgeColor: "ouro",
+    imagem: "./imagem-depoimento-2.webp",
   },
   {
-    texto: "[DEPOIMENTO_TEXTO_3 — cole aqui o depoimento de um terceiro comprador satisfeito.]",
-    nome: "[Nome do comprador 3]",
-    cidade: "[Cidade, UF]",
-    badge: "Roteiro Geral",
+    texto: "",
+    nome: "Liliana Beker",
+    cidade: "Portugal",
+    badge: "Roteiro 7 Dias",
     badgeColor: "teal",
+    imagem: "./imagem-depoimento-3.webp",
   },
 ];
 
@@ -98,6 +101,21 @@ const GlobalStyles = () => (
     @keyframes pulseGold {
       0%, 100% { box-shadow: 0 0 0 0 rgba(184,134,42,0); }
       50%       { box-shadow: 0 0 0 6px rgba(184,134,42,0.15); }
+    }
+
+    @keyframes jiggleIcon {
+      0% { transform: rotate(0deg) scale(1); }
+      10% { transform: rotate(-12deg) scale(1.15); }
+      20% { transform: rotate(12deg) scale(1.15); }
+      30% { transform: rotate(-12deg) scale(1.15); }
+      40% { transform: rotate(12deg) scale(1.15); }
+      50% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
 
     .reveal-item {
@@ -180,8 +198,8 @@ const Btn = ({ href, children, variant = "teal", full = false, size = "lg", styl
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={href && href.startsWith('#') ? "_self" : "_blank"}
+      rel={href && href.startsWith('#') ? undefined : "noopener noreferrer"}
       style={{
         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
         fontFamily: "'DM Sans', sans-serif", fontWeight: 600,
@@ -465,7 +483,7 @@ const Produtos = () => {
         {/* Produto 1 */}
         <ProdutoCard
           num={1}
-          nome="Manual de Alagoas"
+          nome="Roteiro"
           nomeEm="7 Dias"
           corEm="var(--agua)"
           descCurta="Para casais, grupos e qualquer viajante"
@@ -481,7 +499,7 @@ const Produtos = () => {
           ]}
           linkHref={CONFIG.linkProduto1}
           btnVariant="teal"
-          btnLabel="Quero o Roteiro Geral — R$97"
+          btnLabel="Quero o Roteiro 7 Dias — R$97"
           foto={FOTOS.geral}
           fotoLabel="[ SLOT_FOTO_02 — casal ou grupo de amigos curtindo praia em Alagoas — 800×400px ]"
           checkColor="var(--teal)"
@@ -501,8 +519,8 @@ const Produtos = () => {
         {/* Produto 2 */}
         <ProdutoCard
           num={2}
-          nome="Roteiro em"
-          nomeEm="Família"
+          nome="Roteiro"
+          nomeEm="Kids"
           corEm="#f5c07a"
           descCurta="Especialmente pensado para quem viaja com crianças"
           perfis={["👨‍👩‍👧 Famílias", "🧒 Crianças"]}
@@ -517,7 +535,7 @@ const Produtos = () => {
           ]}
           linkHref={CONFIG.linkProduto2}
           btnVariant="ouro"
-          btnLabel="Quero o Roteiro em Família — R$97"
+          btnLabel="Quero o Roteiro Kids — R$97"
           foto={FOTOS.familia}
           fotoLabel="[ SLOT_FOTO_03 — família com crianças em piscina natural ou praia de Alagoas — 800×400px ]"
           checkColor="var(--ouro)"
@@ -690,14 +708,17 @@ const Depoimentos = () => (
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        {DEPOIMENTOS.map(({ texto, nome, cidade, badge, badgeColor }, i) => (
+        {DEPOIMENTOS.map(({ texto, nome, cidade, badge, badgeColor, imagem }, i) => (
           <div key={i} className="reveal-item" style={{
             background: "var(--areia)", borderRadius: 10,
             padding: "26px 24px 22px", border: "1px solid var(--areia-d)",
             position: "relative", boxShadow: "0 4px 24px rgba(0,0,0,.06)",
           }}>
             <div style={{ fontFamily: "'Lora', serif", fontSize: 64, color: "var(--areia-d)", position: "absolute", top: 2, left: 18, lineHeight: 1.2, userSelect: "none" }}>"</div>
-            <p style={{ fontSize: 14, lineHeight: 1.8, color: "var(--text-s)", marginTop: 18, position: "relative", zIndex: 1, fontStyle: "italic" }}>{texto}</p>
+            {imagem && (
+              <img src={imagem} alt={`Depoimento ${i + 1}`} style={{ width: "100%", borderRadius: 8, marginTop: 12, marginBottom: 16, objectFit: "cover" }} />
+            )}
+            <p style={{ fontSize: 14, lineHeight: 1.8, color: "var(--text-s)", marginTop: imagem ? 0 : 18, position: "relative", zIndex: 1, fontStyle: "italic" }}>{texto}</p>
             <div style={{ width: 28, height: 1, background: "var(--areia-d)", margin: "16px 0 12px" }} />
             <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{nome}</p>
             <p style={{ fontSize: 12, color: "var(--text-s)", marginTop: 2 }}>{cidade}</p>
@@ -766,7 +787,7 @@ const FAQ = () => {
   const items = [
     { p: "Como vou receber o roteiro?", r: "Imediatamente após a confirmação do pagamento você recebe o link de download por e-mail. O roteiro é um PDF que pode ser salvo no celular, tablet ou impresso. Recomendamos salvar offline antes de viajar." },
     { p: "Quando recebo o bônus e o grupo VIP?", r: "O PDF bônus e o link do Grupo VIP no WhatsApp são liberados automaticamente no 8º dia após a compra — quando você já está com o roteiro em mãos e começa a planejar os detalhes." },
-    { p: "O Roteiro em Família serve para qualquer idade de criança?", r: "Sim. O roteiro traz orientações para diferentes faixas etárias — de bebês a adolescentes. Cada destino tem avaliação de segurança, estrutura e o que esperar para cada idade." },
+    { p: "O Roteiro Kids serve para qualquer idade de criança?", r: "Sim. O roteiro traz orientações para diferentes faixas etárias — de bebês a adolescentes. Cada destino tem avaliação de segurança, estrutura e o que esperar para cada idade." },
     { p: "O roteiro funciona para qualquer época do ano?", r: "Sim. O roteiro inclui instruções de como consultar a tábua de marés para o seu período específico. O guia te ensina a usar as condições a seu favor, independentemente da época." },
     { p: "Posso adaptar para menos dias de viagem?", r: "Sim. Cada dia é uma ficha independente. Se você tiver 4 ou 5 dias, priorize os destinos de mais interesse. O guia de transporte e o checklist de maré valem para qualquer duração." },
     { p: "E se eu não gostar?", r: "Você tem 7 dias de garantia incondicional pela Hotmart. Basta solicitar o reembolso dentro do prazo — o valor é devolvido integralmente, sem perguntas e sem burocracia." },
@@ -823,10 +844,10 @@ const CTAFinal = () => (
 
       <div className="reveal-item" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
         <Btn href={CONFIG.linkProduto1} variant="teal" full size="xl">
-          Roteiro Geral — R$97 <span style={{ fontSize: 12, opacity: .65, marginLeft: 4 }}>(de R$127)</span>
+          Roteiro 7 Dias — R$97 <span style={{ fontSize: 12, opacity: .65, marginLeft: 4 }}>(de R$127)</span>
         </Btn>
         <Btn href={CONFIG.linkProduto2} variant="ouro" full size="xl">
-          Roteiro em Família — R$97 <span style={{ fontSize: 12, opacity: .65, marginLeft: 4 }}>(de R$127)</span>
+          Roteiro Kids — R$97 <span style={{ fontSize: 12, opacity: .65, marginLeft: 4 }}>(de R$127)</span>
         </Btn>
       </div>
 
@@ -887,8 +908,108 @@ const StickyBar = () => {
         <div style={{ fontFamily: "'Lora', serif", fontSize: 18, fontWeight: 700, color: "var(--agua)", lineHeight: 1 }}>R$97 <span style={{ fontSize: 12, color: "rgba(255,255,255,.3)", textDecoration: "line-through", fontFamily: "'DM Sans', sans-serif", fontWeight: 400 }}>R$127</span></div>
       </div>
       <div style={{ display: "flex", gap: 8 }}>
-        <Btn href={CONFIG.linkProduto1} variant="teal" size="sm">Geral</Btn>
-        <Btn href={CONFIG.linkProduto2} variant="ouro" size="sm">Família</Btn>
+        <Btn href={CONFIG.linkProduto1} variant="teal" size="sm">7 Dias</Btn>
+        <Btn href={CONFIG.linkProduto2} variant="ouro" size="sm">Kids</Btn>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════════════════
+//  FLOATING COUPON
+// ═══════════════════════════════════════════════════════════
+const FloatingCoupon = () => {
+  const [expanded, setExpanded] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  if (!visible) return null;
+
+  if (!expanded) {
+    return (
+      <button
+        onClick={() => setExpanded(true)}
+        style={{
+          position: "fixed",
+          bottom: "90px",
+          right: "20px",
+          background: "var(--ouro)",
+          color: "#fff",
+          border: "none",
+          borderRadius: "100px",
+          padding: "10px 18px",
+          boxShadow: "0 4px 20px rgba(184,134,42,0.4)",
+          zIndex: 250,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "8px",
+          cursor: "pointer",
+          animation: "fadeUp .6s cubic-bezier(0.16, 1, 0.3, 1) both, pulseGold 2s infinite",
+          transition: "transform 0.2s",
+          fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 700,
+          fontSize: "14px"
+        }}
+        onMouseEnter={e => e.currentTarget.style.transform = "scale(1.05)"}
+        onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+      >
+        <span style={{ fontSize: "28px", animation: "jiggleIcon 1.2s infinite", display: "inline-block" }}>🎁</span>
+        <span>Desconto para você</span>
+      </button>
+    );
+  }
+
+  return (
+    <div style={{
+      position: "fixed",
+      inset: 0,
+      zIndex: 9999,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      background: "rgba(0,0,0,0.6)",
+      backdropFilter: "blur(4px)",
+      animation: "fadeIn 0.3s ease both"
+    }}>
+      <div style={{
+        background: "linear-gradient(135deg, var(--teal-deep) 0%, var(--teal) 100%)",
+        border: "1px solid rgba(109,224,204,.3)",
+        borderRadius: "16px",
+        padding: "36px 32px",
+        boxShadow: "0 12px 40px rgba(0,0,0,.25)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "16px",
+        maxWidth: "420px",
+        width: "90%",
+        textAlign: "center",
+        position: "relative",
+        animation: "fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both"
+      }}>
+        <button 
+          onClick={() => setExpanded(false)}
+          style={{
+            position: "absolute", top: "16px", right: "20px",
+            background: "none", border: "none", color: "rgba(255,255,255,.5)",
+            fontSize: "28px", cursor: "pointer", transition: "color .2s",
+            lineHeight: 1
+          }}
+          onMouseEnter={e => e.currentTarget.style.color = "#fff"}
+          onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,.5)"}
+          title="Minimizar"
+        >
+          ×
+        </button>
+        <div style={{ fontSize: "48px", lineHeight: 1, filter: "drop-shadow(0 4px 8px rgba(0,0,0,.3))", marginBottom: "8px" }}>🎟️</div>
+        <div>
+          <p style={{ fontSize: "12px", color: "var(--agua)", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", marginBottom: "12px" }}>
+            Cupom Especial Ilimitado
+          </p>
+          <p style={{ fontSize: "16px", color: "#fff", lineHeight: 1.5, fontFamily: "'DM Sans', sans-serif" }}>
+            Utilize o código <strong style={{ color: "var(--ouro-lt)", background: "rgba(255,255,255,.15)", padding: "4px 8px", borderRadius: "6px", margin: "0 4px", fontSize: "18px" }}>ALAGOAS15</strong> no momento do pagamento e ganhe 15% de desconto em qualquer roteiro!
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -918,6 +1039,7 @@ export default function ManualAlagoas() {
       <CTAFinal />
       <Footer />
       <StickyBar />
+      <FloatingCoupon />
     </>
   );
 }

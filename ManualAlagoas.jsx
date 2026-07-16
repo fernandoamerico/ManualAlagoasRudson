@@ -31,25 +31,28 @@ const FOTOS = {
 // ═══════════════════════════════════════════════════════════
 const DEPOIMENTOS = [
   {
-    texto: "[DEPOIMENTO_TEXTO_1 — cole aqui o depoimento real do comprador. Ideal: 2 a 4 linhas sobre a experiência com o roteiro.]",
-    nome: "[Nome do comprador 1]",
-    cidade: "[Cidade, UF]",
+    texto: "",
+    nome: "Schirley Cruz",
+    cidade: "Ribeirão Preto SP",
     badge: "Roteiro 7 Dias",
     badgeColor: "teal",
+    imagem: "./imagem-depoimento-1.webp",
   },
   {
-    texto: "[DEPOIMENTO_TEXTO_2 — cole aqui o depoimento. Preferencialmente de quem viajou com família ou crianças.]",
-    nome: "[Nome do comprador 2]",
-    cidade: "[Cidade, UF]",
+    texto: "",
+    nome: "Gabi M.",
+    cidade: "Minas Gerais",
     badge: "Roteiro Kids",
     badgeColor: "ouro",
+    imagem: "./imagem-depoimento-2.webp",
   },
   {
-    texto: "[DEPOIMENTO_TEXTO_3 — cole aqui o depoimento de um terceiro comprador satisfeito.]",
-    nome: "[Nome do comprador 3]",
-    cidade: "[Cidade, UF]",
+    texto: "",
+    nome: "Liliana Beker",
+    cidade: "Portugal",
     badge: "Roteiro 7 Dias",
     badgeColor: "teal",
+    imagem: "./imagem-depoimento-3.webp",
   },
 ];
 
@@ -98,6 +101,21 @@ const GlobalStyles = () => (
     @keyframes pulseGold {
       0%, 100% { box-shadow: 0 0 0 0 rgba(184,134,42,0); }
       50%       { box-shadow: 0 0 0 6px rgba(184,134,42,0.15); }
+    }
+
+    @keyframes jiggleIcon {
+      0% { transform: rotate(0deg) scale(1); }
+      10% { transform: rotate(-12deg) scale(1.15); }
+      20% { transform: rotate(12deg) scale(1.15); }
+      30% { transform: rotate(-12deg) scale(1.15); }
+      40% { transform: rotate(12deg) scale(1.15); }
+      50% { transform: rotate(0deg) scale(1); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
     }
 
     .reveal-item {
@@ -180,8 +198,8 @@ const Btn = ({ href, children, variant = "teal", full = false, size = "lg", styl
   return (
     <a
       href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={href && href.startsWith('#') ? "_self" : "_blank"}
+      rel={href && href.startsWith('#') ? undefined : "noopener noreferrer"}
       style={{
         display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
         fontFamily: "'DM Sans', sans-serif", fontWeight: 600,
@@ -690,14 +708,17 @@ const Depoimentos = () => (
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        {DEPOIMENTOS.map(({ texto, nome, cidade, badge, badgeColor }, i) => (
+        {DEPOIMENTOS.map(({ texto, nome, cidade, badge, badgeColor, imagem }, i) => (
           <div key={i} className="reveal-item" style={{
             background: "var(--areia)", borderRadius: 10,
             padding: "26px 24px 22px", border: "1px solid var(--areia-d)",
             position: "relative", boxShadow: "0 4px 24px rgba(0,0,0,.06)",
           }}>
             <div style={{ fontFamily: "'Lora', serif", fontSize: 64, color: "var(--areia-d)", position: "absolute", top: 2, left: 18, lineHeight: 1.2, userSelect: "none" }}>"</div>
-            <p style={{ fontSize: 14, lineHeight: 1.8, color: "var(--text-s)", marginTop: 18, position: "relative", zIndex: 1, fontStyle: "italic" }}>{texto}</p>
+            {imagem && (
+              <img src={imagem} alt={`Depoimento ${i + 1}`} style={{ width: "100%", borderRadius: 8, marginTop: 12, marginBottom: 16, objectFit: "cover" }} />
+            )}
+            <p style={{ fontSize: 14, lineHeight: 1.8, color: "var(--text-s)", marginTop: imagem ? 0 : 18, position: "relative", zIndex: 1, fontStyle: "italic" }}>{texto}</p>
             <div style={{ width: 28, height: 1, background: "var(--areia-d)", margin: "16px 0 12px" }} />
             <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{nome}</p>
             <p style={{ fontSize: 12, color: "var(--text-s)", marginTop: 2 }}>{cidade}</p>
@@ -895,6 +916,106 @@ const StickyBar = () => {
 };
 
 // ═══════════════════════════════════════════════════════════
+//  FLOATING COUPON
+// ═══════════════════════════════════════════════════════════
+const FloatingCoupon = () => {
+  const [expanded, setExpanded] = useState(false);
+  const [visible, setVisible] = useState(true);
+
+  if (!visible) return null;
+
+  if (!expanded) {
+    return (
+      <button
+        onClick={() => setExpanded(true)}
+        style={{
+          position: "fixed",
+          bottom: "90px",
+          right: "20px",
+          background: "var(--ouro)",
+          color: "#fff",
+          border: "none",
+          borderRadius: "100px",
+          padding: "10px 18px",
+          boxShadow: "0 4px 20px rgba(184,134,42,0.4)",
+          zIndex: 250,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "8px",
+          cursor: "pointer",
+          animation: "fadeUp .6s cubic-bezier(0.16, 1, 0.3, 1) both, pulseGold 2s infinite",
+          transition: "transform 0.2s",
+          fontFamily: "'DM Sans', sans-serif",
+          fontWeight: 700,
+          fontSize: "14px"
+        }}
+        onMouseEnter={e => e.currentTarget.style.transform = "scale(1.05)"}
+        onMouseLeave={e => e.currentTarget.style.transform = "scale(1)"}
+      >
+        <span style={{ fontSize: "28px", animation: "jiggleIcon 1.2s infinite", display: "inline-block" }}>🎁</span>
+        <span>Desconto para você</span>
+      </button>
+    );
+  }
+
+  return (
+    <div style={{
+      position: "fixed",
+      inset: 0,
+      zIndex: 9999,
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "center",
+      background: "rgba(0,0,0,0.6)",
+      backdropFilter: "blur(4px)",
+      animation: "fadeIn 0.3s ease both"
+    }}>
+      <div style={{
+        background: "linear-gradient(135deg, var(--teal-deep) 0%, var(--teal) 100%)",
+        border: "1px solid rgba(109,224,204,.3)",
+        borderRadius: "16px",
+        padding: "36px 32px",
+        boxShadow: "0 12px 40px rgba(0,0,0,.25)",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "16px",
+        maxWidth: "420px",
+        width: "90%",
+        textAlign: "center",
+        position: "relative",
+        animation: "fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) both"
+      }}>
+        <button 
+          onClick={() => setExpanded(false)}
+          style={{
+            position: "absolute", top: "16px", right: "20px",
+            background: "none", border: "none", color: "rgba(255,255,255,.5)",
+            fontSize: "28px", cursor: "pointer", transition: "color .2s",
+            lineHeight: 1
+          }}
+          onMouseEnter={e => e.currentTarget.style.color = "#fff"}
+          onMouseLeave={e => e.currentTarget.style.color = "rgba(255,255,255,.5)"}
+          title="Minimizar"
+        >
+          ×
+        </button>
+        <div style={{ fontSize: "48px", lineHeight: 1, filter: "drop-shadow(0 4px 8px rgba(0,0,0,.3))", marginBottom: "8px" }}>🎟️</div>
+        <div>
+          <p style={{ fontSize: "12px", color: "var(--agua)", fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em", marginBottom: "12px" }}>
+            Cupom Especial Ilimitado
+          </p>
+          <p style={{ fontSize: "16px", color: "#fff", lineHeight: 1.5, fontFamily: "'DM Sans', sans-serif" }}>
+            Utilize o código <strong style={{ color: "var(--ouro-lt)", background: "rgba(255,255,255,.15)", padding: "4px 8px", borderRadius: "6px", margin: "0 4px", fontSize: "18px" }}>ALAGOAS15</strong> no momento do pagamento e ganhe 15% de desconto em qualquer roteiro!
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// ═══════════════════════════════════════════════════════════
 //  APP PRINCIPAL
 // ═══════════════════════════════════════════════════════════
 export default function ManualAlagoas() {
@@ -918,6 +1039,7 @@ export default function ManualAlagoas() {
       <CTAFinal />
       <Footer />
       <StickyBar />
+      <FloatingCoupon />
     </>
   );
 }
